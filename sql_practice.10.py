@@ -1,0 +1,11 @@
+import sqlite3
+conn=sqlite3.connect("text.db")
+cursor=conn.cursor()
+cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,age INTEGER,UNIQUE(name,age))")
+cursor.execute("INSERT INTO users (name,age)VALUES(?,?)",("HARIKA",23))
+cursor.execute("INSERT INTO users (name,age)VALUES(?,?)",("HBB",24))
+cursor.execute("INSERT INTO users (name,age)VALUES(?,?)",("HBH",25))
+conn.commit()
+cursor.execute("SELECT * FROM users WHERE  age=25 and name='HBH'")
+data=cursor.fetchall()
+print(data)
